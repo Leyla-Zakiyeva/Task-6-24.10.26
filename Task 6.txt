@@ -1,0 +1,634 @@
+//task 1
+public class Main {
+
+    public static void toFahrenheit(double c) {
+        double f = c * 9.0 / 5 + 32;
+        System.out.println(c +" "+ f);
+    }
+
+    public static void main(String[] args) {
+        for (double c = -20; c <= 40; c += 5) {
+            toFahrenheit(c);
+        }
+    }
+
+
+//task 2
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Passwordchecker {
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Password: ");
+        String password = scanner.nextLine();
+
+        evaluatePassword(password);
+        scanner.close();
+    }
+
+    public static void evaluatePassword(String password) {
+        int score = 0;
+        List<String> missing = new ArrayList<>();
+
+        if (password.length() >= 8) {
+            score++;
+        } else {
+            missing.add("too short");
+        }
+
+        if (password.matches(".*[A-Z].*")) {
+            score++;
+        } else {
+            missing.add("uppercase letter");
+        }
+
+        if (password.matches(".*[a-z].*")) {
+            score++;
+        } else {
+            missing.add("lowercase letter");
+        }
+
+        if (password.matches(".*\\d.*")) {
+            score++;
+        } else {
+            missing.add("digit");
+        }
+
+        if (password.matches(".*[^a-zA-Z0-9].*")) {
+            score++;
+        } else {
+            missing.add("symbol");
+        }
+
+        String strength;
+        if (score <= 2) {
+            strength = "Weak";
+        } else if (score <= 4) {
+            strength = "Medium";
+        } else {
+            strength = "Strong";
+        }
+
+        System.out.println("Score : " + score + "/5 -> " + strength);
+        if (!missing.isEmpty()) {
+            System.out.println("Missing : " + String.join(", ", missing));
+        } else {
+            System.out.println("Missing : None");
+        }
+    }
+}
+
+//task 3
+import java.util.Random;
+import java.util.Scanner;
+
+public class A {
+    public static void main(String[] args) {
+        Random random = new Random();
+        int a = random.nextInt(1, 51);
+        check(a);
+    }
+
+
+    public static void check(int a) {
+        int tries = 5;
+        System.out.print("Input a number (1-50): ");
+        Scanner scanner = new Scanner(System.in);
+        for (int i = 0; i < 5; i++) {
+            System.out.print("Input a number (1-50): ");
+            int num = scanner.nextInt();
+            if (num < a) {
+                tries--;
+                System.out.println("Higher. " + tries + " tries left.");
+            } else if (num > a) {
+                tries--;
+                System.out.println("Lower. " + tries + " tries left.");
+            } else {
+                System.out.println("YES!!!");
+                break;
+            }
+        }
+        scanner.close();
+    }
+}
+
+//task 4
+public class ShoppingCart {
+    public static void main(String[] args) {
+        String[] itemNames = {"Notebook", "Backpack", "Pen", "Folder", "Pencil Case"};
+        double[] unitPrices = {3.50, 45.00, 1.50, 4.00, 12.00};
+        int[] quantities = {4, 1, 10, 5, 2};
+
+        double subtotal = 0.0;
+        System.out.printf("%-15s %-10s %-5s %-10s%n", "Item", "Price", "Qty", "Total");
+        System.out.println("----------------------------------------");
+
+        for (int i = 0; i < itemNames.length; i++) {
+            double lineTotal = unitPrices[i] * quantities[i];
+            subtotal += lineTotal;
+            System.out.printf("%-15s %-10.2f %-5d %-10.2f%n", 
+                itemNames[i], unitPrices[i], quantities[i], lineTotal);
+        }
+   
+        if (subtotal > 100.0) {
+            double finalTotal= subtotal * 0.9; 
+        }
+
+        System.out.println("----------------------------------------");
+        System.printf("Subtotal: %.2f%n", subtotal);
+        if (discount > 0) {
+            System.printf("Discount (10%%): -%.2f%n", discount);
+        }
+        System.printf("Total: %.2f%n", finalTotal);
+    }
+}
+
+//task 5
+public class TextAnalyzer {
+    public static void main(String[] args) {
+        String text = "Java 21 is great";
+
+        int vowels = 0;
+        int consonants = 0;
+        int digits = 0;
+        int spaces = 0;
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+
+            if (Character.isDigit(c)) {
+                digits++;
+            } else if (c == ' ') {
+                spaces++;
+            } else if (Character.isLetter(c)) {
+                char lower = Character.toLowerCase(c);
+                if (lower == 'a' || lower == 'e' || lower == 'i' || lower == 'o' || lower == 'u') {
+                    vowels++;
+                } else {
+                    consonants++;
+                }
+            }
+        }
+        String[] words = text.trim().split("\\s+");
+        int wordCount = text.trim().isEmpty() ? 0 : words.length;
+        String longestWord = "";
+        if (wordCount > 0) {
+            longestWord = words[0];
+            for (int i = 1; i < words.length; i++) {
+                if (words[i].length() > longestWord.length()) {
+                    longestWord = words[i];
+                }
+            }
+        }
+        System.out.println("Text: " + text);
+        System.out.println("Words: " + wordCount);
+        System.out.println("Vowels: " + vowels);
+        System.out.println("Consonants: " + consonants);
+        System.out.println("Digits: " + digits);
+        System.out.println("Spaces: " + spaces);
+        System.out.println("Longest word: " + longestWord);
+    }
+}
+
+
+//task 6
+import java.util.Arrays;
+
+public class PrimeFactorization {
+    public static boolean isPrime(int n) {
+        if (n < 2) return false;
+        for (int i = 2; i <= Math.sqrt(n); i++) {
+            if (n % i == 0) {
+                return false;
+            }
+        }
+        return true;
+    }
+    public static int[] primeFactors(int n) {
+        if (n < 2) {
+            System.out.println("Error: Number must be at least 2.");
+            return new int[0];
+        }
+
+        int[] temp = new int[32]; 
+        int count = 0;
+        int divisor = 2;
+
+        while (n > 1) {
+            while (n % divisor == 0) {
+                temp[count++] = divisor;
+                n /= divisor;
+            }
+            divisor++;
+        }
+        return Arrays.copyOf(temp, count);
+    }
+
+    public static void main(String[] args) {
+        int number = 360;
+        System.out.println("Number: " + number);
+
+        int[] factors = primeFactors(number);
+
+        if (factors.length > 0) {
+            StringBuilder sb = new StringBuilder();
+            for (int i = 0; i < factors.length; i++) {
+                sb.append(factors[i]);
+                if (i < factors.length - 1) {
+                    sb.append(" x ");
+                }
+            }
+            System.out.println(sb.toString());
+        }
+    }
+}
+
+//task 7
+public class GradeBook {
+       public static double studentAverage(int[][] scores, int studentIndex) {
+        int sum = 0;
+        int subjectsCount = scores[studentIndex].length;
+        for (int j = 0; j < subjectsCount; j++) {
+            sum += scores[studentIndex][j];
+        }
+        return (double) sum / subjectsCount;
+    }
+
+    public static double subjectAverage(int[][] scores, int subjectIndex) {
+        int sum = 0;
+        int studentsCount = scores.length;
+        for (int i = 0; i < studentsCount; i++) {
+            sum += scores[i][subjectIndex];
+        }
+        return (double) sum / studentsCount;
+    }
+
+    public static void main(String[] args) {
+        int[][] scores = {
+            {85, 82, 86}, 
+            {70, 72, 73}, 
+            {92, 88, 90}, 
+            {60, 65, 70}
+        };
+
+        int studentsCount = scores.length;
+        int subjectsCount = scores[0].length;
+
+        System.out.print("Student averages: ");
+        double bestAvg = -1.0;
+        int bestStudent = -1;
+
+        for (int i = 0; i < studentsCount; i++) {
+            double avg = studentAverage(scores, i);
+            System.out.printf("%.1f ", avg);
+
+            if (avg > bestAvg) {
+                bestAvg = avg;
+                bestStudent = i;
+            }
+        }
+        System.out.println();
+
+        System.out.print("Subject averages: ");
+        double lowestSubjAvg = 101.0;
+        int hardestSubject = -1;
+
+        for (int j = 0; j < subjectsCount; j++) {
+            double avg = subjectAverage(scores, j);
+            System.out.printf("%.1f ", avg);
+
+            if (avg < lowestSubjAvg) {
+                lowestSubjAvg = avg;
+                hardestSubject = j;
+            }
+        }
+        System.out.println();
+        System.out.println("Best student: " + bestStudent);
+        System.out.println("Hardest subject: " + hardestSubject);
+    }
+}
+
+//task 8
+import java.util.Random;
+import java.util.Scanner;
+
+public class RockPaperScissors {
+
+    // 1. Метод для определения результата раунда: 1 (победа), 0 (ничья), -1 (поражение)
+    public static int judge(char player, char computer) {
+        if (player == computer) {
+            return 0; // Ничья
+        }
+
+        // Используем switch expression для компактности
+        return switch (player) {
+            case 'r' -> (computer == 's') ? 1 : -1; // камень бьет ножницы
+            case 'p' -> (computer == 'r') ? 1 : -1; // бумага бьет камень
+            case 's' -> (computer == 'p') ? 1 : -1; // ножницы бьют бумагу
+            default -> 0;
+        };
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        Random random = new Random();
+
+        char[] choices = {'r', 'p', 's'};
+        int playerScore = 0;
+        int computerScore = 0;
+
+        System.out.println("Let's play Rock, Paper, Scissors (First to 3 wins)!");
+        while (playerScore < 3 && computerScore < 3) {
+            char playerMove = ' ';
+
+            while (false==false) {
+                System.out.print("Your move (r/p/s): ");
+                String input = scanner.nextLine().trim().toLowerCase();
+
+                if (input.length() == 1) {
+                    char c = input.charAt(0);
+                    if (c == 'r' || c == 'p' || c == 's') {
+                        playerMove = c;
+                        break;
+                    }
+                }
+                System.out.println("Invalid input. Please enter 'r', 'p', or 's'.");
+            }
+            char computerMove = choices[random.nextInt(choices.length)];
+            int result = judge(playerMove, computerMove);
+
+            char compCharName = computerMove;
+            System.out.println("Computer chose " + compCharName + ".");
+            if (result == 1) {
+                playerScore++;
+                System.out.println("You win the round. Score " + playerScore + "-" + computerScore);
+            } else if (result == -1) {
+                computerScore++;
+                System.out.println("Computer wins the round. Score " + playerScore + "-" + computerScore);
+            } else {
+                System.out.println("It's a draw! Score " + playerScore + "-" + computerScore);
+            }
+            System.out.println();
+        }
+        if (playerScore == 3) {
+            System.out.println("Congratulations! You won the game!");
+        } else {
+            System.out.println("Computer won the game. Better luck next time!");
+        }
+        
+        scanner.close();
+    }
+}
+
+//task 9
+import java.util.Scanner;
+
+public class TicTacToe {
+    public static void printBoard(char[][] board) {
+        System.out.println();
+        for (int i = 0; i < 3; i++) {
+            System.out.printf(" %c | %c | %c %n", board[i][0], board[i][1], board[i][2]);
+            if (i < 2) {
+                System.out.println("---+---+---");
+            }
+        }
+        System.out.println();
+    }
+    public static boolean isWin(char[][] board, char player) {
+        for (int i = 0; i < 3; i++) {
+            if ((board[i][0] == player && board[i][1] == player && board[i][2] == player) || // строка
+                (board[0][i] == player && board[1][i] == player && board[2][i] == player)) {    // столбец
+                return true;
+            }
+        }
+        if (board[0][0] == player && board[1][1] == player && board[2][2] == player) {
+            return true;
+        }
+        if (board[0][2] == player && board[1][1] == player && board[2][0] == player) {
+            return true;
+        }
+
+        return false;
+    }
+    public static boolean isFull(char[][] board) {
+        for (int i = 0; i < 3; i++) {
+            for (int j = 0; j < 3; j++) {
+                if (board[i][j] == ' ') {
+                    return false; 
+                }
+            }
+        }
+        return true;
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        char[][] board = {
+            {' ', ' ', ' '},
+            {' ', ' ', ' '},
+            {' ', ' ', ' '}
+        };
+
+        char currentPlayer = 'X';
+        boolean gameEnded = false;
+
+        System.out.println("Tic-Tac-Toe! Enter row and column (1 to 3).");
+
+        while (!gameEnded) {
+            printBoard(board);
+
+            int row = -1;
+            int col = -1;
+            while (true) {
+                System.out.print("Player " + currentPlayer + ", enter row (1-3) and column (1-3): ");
+                
+                if (scanner.hasNextInt()) {
+                    row = scanner.nextInt() - 1; 
+                } else {
+                    scanner.next(); 
+                    System.out.println("Invalid input. Please enter numbers from 1 to 3.");
+                    continue;
+                }
+
+                if (scanner.hasNextInt()) {
+                    col = scanner.nextInt() - 1;
+                } else {
+                    scanner.next();
+                    System.out.println("Invalid input. Please enter numbers from 1 to 3.");
+                    continue;
+                }
+                if (row < 0 || row > 2 || col < 0 || col > 2) {
+                    System.out.println("Out of range! Rows and columns must be between 1 and 3.");
+                } 
+                else if (board[row][col] != ' ') {
+                    System.out.println("Square is already taken! Choose another one.");
+                } 
+                else {
+                    break;
+                }
+            }
+
+            board[row][col] = currentPlayer;
+            if (isWin(board, currentPlayer)) {
+                printBoard(board);
+                System.out.println(currentPlayer + " wins");
+                gameEnded = true;
+            } else if (isFull(board)) {
+                printBoard(board);
+                System.out.println("Draw");
+                gameEnded = true;
+            } else {
+                currentPlayer = (currentPlayer == 'X') ? 'O' : 'X';
+            }
+        }
+
+        scanner.close();
+    }
+}
+
+//task 10
+import java.util.Scanner;
+
+public class AtmSimulator {
+    public static void checkBalance(double balance) {
+        System.out.printf("Current balance: %.2f%n", balance);
+    }
+    public static double deposit(double balance, double amount, String[] history, int[] countRef) {
+        if (amount <= 0) {
+            System.out.println("Deposit amount must be positive.");
+            return balance;
+        }
+        balance += amount;
+        System.out.printf("Successfully deposited: %.2f%n", amount);
+        addTransaction(history, countRef, "Deposit: +" + String.format("%.2f", amount));
+        return balance;
+    }
+    public static double withdraw(double balance, double amount, String[] history, int[] countRef) {
+        if (amount <= 0) {
+            System.out.println("Withdrawal amount must be positive.");
+            return balance;
+        }
+        if (amount % 10 != 0) {
+            System.out.println("Amounts must be multiples of 10.");
+            return balance;
+        }
+        if (amount > balance) {
+            System.out.println("Insufficient funds.");
+            return balance;
+        }
+
+        balance -= amount;
+        System.out.printf("Successfully withdrew: %.2f%n", amount); 
+        addTransaction(history, countRef, "Withdraw: -" + String.format("%.2f", amount));
+        return balance;
+    }
+    public static void miniStatement(String[] history, int count) {
+        System.out.println("--- Mini-statement (Last 5 transactions) ---");
+        if (count == 0) {
+            System.out.println("No transactions yet.");
+            return;
+        }
+
+        int start = Math.min(count, 5) - 1;
+        for (int i = start; i >= 0; i--) {
+            System.out.println(history[i]);
+        }
+        System.out.println("----------------------*--------------------");
+    }
+    public static void addTransaction(String[] history, int[] countRef, String record) {
+        int count = countRef[0];
+        if (count < 5) {
+            history[count] = record;
+            countRef[0]++;
+        } else {
+            for (int i = 0; i < 4; i++) {
+                history[i] = history[i + 1];
+            }
+            history[4] = record;
+            countRef[0]++;
+        }
+    }
+
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        final String CORRECT_PIN = "1234";
+        int attempts = 3;
+        boolean isAuthenticated = false;
+        while (attempts > 0) {
+            System.out.print("Enter 4-digit PIN: ");
+            String enteredPin = scanner.nextLine().trim();
+
+            if (enteredPin.equals(CORRECT_PIN)) {
+                isAuthenticated = true;
+                break;
+            } else {
+                attempts--;
+                if (attempts > 0) {
+                    System.out.println("Incorrect PIN. Attempts left: " + attempts);
+                }
+            }
+        }
+        if (!isAuthenticated) {
+            System.out.println("Card blocked");
+            scanner.close();
+            return;
+        }
+
+        double balance = 500.00; // Начальный баланс
+        String[] history = new String[5];
+        int[] countRef = {0}; 
+        int choice;
+        do {
+            System.out.println("\n=== ATM ===");
+            System.out.println("1) Balance  2) Deposit  3) Withdraw  4) Statement  5) Quit");
+            System.out.print("Choice: ");
+
+            if (scanner.hasNextInt()) {
+                choice = scanner.nextInt();
+            } else {
+                scanner.next(); 
+                System.out.println("Invalid input. Please enter a number from 1 to 5.");
+                choice = 0;
+                continue;
+            }
+
+            switch (choice) {
+                case 1:
+                    checkBalance(balance);
+                    break;
+                case 2:
+                    System.out.print("Enter amount to deposit: ");
+                    if (scanner.hasNextDouble()) {
+                        double depAmount = scanner.nextDouble();
+                        balance = deposit(balance, depAmount, history, countRef);
+                    } else {
+                        System.out.println("Invalid amount.");
+                        scanner.next();
+                    }
+                    break;
+                case 3:
+                    System.out.print("Amount: ");
+                    if (scanner.hasNextDouble()) {
+                        double withAmount = scanner.nextDouble();
+                        balance = withdraw(balance, withAmount, history, countRef);
+                    } else {
+                        System.out.println("Invalid amount.");
+                        scanner.next();
+                    }
+                    break;
+                case 4:
+                    miniStatement(history, countRef[0]);
+                    break;
+                case 5:
+                    System.out.println("Thank you for using the ATM. Goodbye!");
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please select from 1 to 5.");
+            }
+        } while (choice != 5);
+
+        scanner.close();
+    }
+}
